@@ -1,10 +1,9 @@
 ---
 title: Ulticause Graph
 tagline: Keep asking “Why?” until you hit the root cause, and help build a shared map of explanations.
-status: in-development
+status: live
 hosting: external
-# Set once the Railway service is reachable, e.g. https://why.jtboylan.io
-# playUrl: https://why.jtboylan.io
+playUrl: https://why.jtboylan.io
 repoUrl: https://github.com/JTylerBoylan/Why
 tech: [Next.js, TypeScript, Postgres, pgvector, Claude API, Railway]
 featured: true
