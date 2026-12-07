@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import GameCard from "../components/GameCard.astro";
+import { getGames, getProjects } from "../lib/content";
+import { site } from "../site.config";
+
+const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const games = (await getGames()).filter((g) => g.data.featured).slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">{site.title}</p>
+      <h1>Hi, I'm JT.<br /><span class="muted">I write software that makes robots move.</span></h1>
+      <p class="lede">
+        I build control and planning software for legged robots at Ghost Robotics, with past work at NASA JPL and on
+        an autonomous underwater quadruped. On the side, I make web games.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/projects">See my work</a>
+        <a class="btn" href="/games">Play my games</a>
+        <a class="btn" href={site.resume}>Résumé (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    projects.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Selected projects</h2>
+            <a href="/projects">All projects →</a>
+          </div>
+          <div class="grid">
+            {projects.map((p) => (
+              <ProjectCard project={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    games.length > 0 && (
+      <section class="section alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Games</h2>
+            <a href="/games">All games →</a>
+          </div>
+          <div class="grid">
+            {games.map((g) => (
+              <GameCard game={g} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(3.5rem, 10vw, 7rem) clamp(2.5rem, 6vw, 4rem);
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    max-width: 44rem;
+  }
+
+  .lede {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: var(--text-muted);
+    max-width: 40rem;
+    margin-bottom: 2rem;
+  }
+
+  .alt {
+    background: var(--bg-sunken);
+    border-block: 1px solid var(--border);
+  }
+</style>

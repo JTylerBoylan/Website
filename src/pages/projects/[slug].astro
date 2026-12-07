@@ -1,0 +1,87 @@
+---
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getProjects } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, role, period, org, tech, links, thumbnail } = project.data;
+const { Content } = await render(project);
+
+const linkLabels = { live: "Live", repo: "Source code", paper: "Paper", writeup: "Write-up" } as const;
+const linkList = (Object.keys(linkLabels) as (keyof typeof linkLabels)[])
+  .filter((k) => links[k])
+  .map((k) => ({ href: links[k]!, label: linkLabels[k] }));
+---
+
+<BaseLayout title={title} description={summary} image={thumbnail?.src}>
+  <article class="container">
+    <header class="page-head">
+      <p class="eyebrow"><a href="/projects">← Projects</a></p>
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      <dl class="facts">
+        {org && (<div><dt>Where</dt><dd>{org}</dd></div>)}
+        <div><dt>Role</dt><dd>{role}</dd></div>
+        <div><dt>When</dt><dd>{period}</dd></div>
+      </dl>
+      {linkList.length > 0 && (
+        <div class="actions">{linkList.map((l, i) => <a class:list={["btn", i === 0 && "btn-primary"]} href={l.href}>{l.label}</a>)}</div>
+      )}
+    </header>
+
+    {thumbnail && <Image class="hero-img" src={thumbnail} alt="" widths={[800, 1400]} sizes="(max-width: 68rem) 100vw, 68rem" />}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {tech.length > 0 && (
+      <section class="tech">
+        <h2>Tech</h2>
+        <ul class="tags">{tech.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .eyebrow a {
+    text-decoration: none;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .facts dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .hero-img {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+
+  .tech {
+    margin-top: 2.5rem;
+  }
+</style>

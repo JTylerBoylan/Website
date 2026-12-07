@@ -1,0 +1,225 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../site.config";
+import { education, experience, hobbies, interests, publications, skills } from "../data/resume";
+---
+
+<BaseLayout title="About" description="About JT Boylan: experience, education, skills and publications.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">About</p>
+      <h1>{site.fullName}</h1>
+      <p>
+        Robotics software engineer at Ghost Robotics. I care about clean robot software architecture, path planning,
+        control and optimization, and about robots that explore places people can't easily go, from desert terrain
+        to the sea floor. Outside work I free dive, play volleyball, hike and design video games.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href={site.resume}>Download résumé</a>
+        <a class="btn" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section aria-labelledby="exp">
+        <h2 id="exp">Experience</h2>
+        <ol class="timeline">
+          {
+            experience.map((job) => (
+              <li>
+                <p class="when">{job.period}</p>
+                <h3>{job.role}</h3>
+                <p class="org">
+                  {job.org} · {job.place}
+                </p>
+                <ul>
+                  {job.points.map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <aside>
+        <section aria-labelledby="edu">
+          <h2 id="edu">Education</h2>
+          {
+            education.map((e) => (
+              <div class="edu">
+                <h3>{e.degree}</h3>
+                <p class="org">
+                  {e.school} · {e.date}
+                </p>
+                {"note" in e && <p class="note">{e.note}</p>}
+              </div>
+            ))
+          }
+        </section>
+
+        <section aria-labelledby="skills">
+          <h2 id="skills">Skills</h2>
+          {
+            Object.entries(skills).map(([group, items]) => (
+              <div class="skill-group">
+                <h3>{group}</h3>
+                <ul class="tags">
+                  {items.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </section>
+
+        <section aria-labelledby="interests">
+          <h2 id="interests">Interests</h2>
+          <ul class="plain">{interests.map((i) => <li>{i}</li>)}</ul>
+        </section>
+
+        <section aria-labelledby="hobbies">
+          <h2 id="hobbies">Outside work</h2>
+          <ul class="plain">{hobbies.map((h) => <li>{h}</li>)}</ul>
+        </section>
+      </aside>
+    </div>
+
+    <section class="pubs" aria-labelledby="pubs">
+      <h2 id="pubs">Publications</h2>
+      <ol>
+        {
+          publications.map((p) => (
+            <li>
+              {p.citation}
+              {"url" in p && (
+                <>
+                  {" "}
+                  <a href={p.url}>DOI</a>
+                </>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .layout {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 56rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    }
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 2px solid var(--border);
+  }
+
+  .timeline > li {
+    position: relative;
+    padding: 0 0 2rem 1.5rem;
+  }
+
+  .timeline > li::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 0.45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+
+  .when {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline h3 {
+    margin-bottom: 0.15rem;
+  }
+
+  .org {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline ul {
+    padding-left: 1.1em;
+    margin: 0;
+    font-size: 0.97rem;
+  }
+
+  .timeline ul li {
+    margin-bottom: 0.35rem;
+  }
+
+  aside section {
+    margin-bottom: 2.25rem;
+  }
+
+  aside h3 {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .edu {
+    margin-bottom: 1.25rem;
+  }
+
+  .note {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .skill-group {
+    margin-bottom: 1rem;
+  }
+
+  .skill-group h3 {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .plain {
+    padding-left: 1.1em;
+    margin: 0;
+  }
+
+  .pubs {
+    margin-top: 1rem;
+  }
+
+  .pubs ol {
+    padding-left: 1.2em;
+    max-width: 50rem;
+  }
+
+  .pubs li {
+    margin-bottom: 0.75rem;
+  }
+</style>

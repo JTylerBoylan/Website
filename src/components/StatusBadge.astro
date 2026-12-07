@@ -1,0 +1,49 @@
+---
+interface Props {
+  status: "live" | "beta" | "in-development" | "archived";
+}
+
+const { status } = Astro.props;
+const labels = {
+  live: "Live",
+  beta: "Beta",
+  "in-development": "In development",
+  archived: "Archived",
+} as const;
+---
+
+<span class:list={["badge", status]}><span class="dot" aria-hidden="true"></span>{labels[status]}</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--c);
+  }
+
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--c);
+  }
+
+  .live {
+    --c: var(--status-live);
+  }
+  .beta {
+    --c: var(--status-beta);
+  }
+  .in-development {
+    --c: var(--status-dev);
+  }
+  .archived {
+    --c: var(--status-archived);
+  }
+</style>

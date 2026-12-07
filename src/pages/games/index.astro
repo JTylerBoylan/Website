@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GameCard from "../../components/GameCard.astro";
+import { getGames } from "../../lib/content";
+
+const games = await getGames();
+---
+
+<BaseLayout title="Games" description="Web games made by JT Boylan.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Games</p>
+      <h1>Web games</h1>
+      <p>Games I've designed and built for the browser. Each one runs on its own; pick one to read about it and play.</p>
+    </header>
+    <div class="grid">
+      {games.map((g) => <GameCard game={g} />)}
+    </div>
+  </div>
+</BaseLayout>
