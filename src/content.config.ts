@@ -7,6 +7,10 @@ const links = z
     live: z.url().optional(),
     repo: z.url().optional(),
     paper: z.url().optional(),
+    book: z.url().optional(),
+    // A file in public/ (e.g. "/docs/thesis.pdf") or a full URL.
+    pdf: z.string().optional(),
+    pdfLabel: z.string().optional(),
     writeup: z.url().optional(),
   })
   .default({});

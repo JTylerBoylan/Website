@@ -13,7 +13,14 @@ const { project } = Astro.props;
 const { title, summary, role, period, org, tech, links, thumbnail } = project.data;
 const { Content } = await render(project);
 
-const linkLabels = { live: "Live", repo: "Source code", paper: "Paper", writeup: "Write-up" } as const;
+const linkLabels = {
+  live: "Live",
+  repo: "Source code",
+  paper: "Paper",
+  book: "Book",
+  pdf: links.pdfLabel ?? "PDF",
+  writeup: "Write-up",
+} as const;
 const linkList = (Object.keys(linkLabels) as (keyof typeof linkLabels)[])
   .filter((k) => links[k])
   .map((k) => ({ href: links[k]!, label: linkLabels[k] }));

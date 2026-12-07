@@ -94,6 +94,8 @@ export const publications = [
     citation:
       "C. Ordonez, M. Harper, J. T. Boylan, and E. G. Collins Jr. Trajectory Planning Using Dynamics and Power Models: A Heuristics Based Approach. Chapman and Hall/CRC, 2025.",
     url: "https://doi.org/10.1201/9781003623830",
+    publisher:
+      "https://www.routledge.com/Trajectory-Planning-Using-Dynamics-and-Power-Models-A-Heuristics-Based-Approach/Ordonez-Harper-Boylan-CollinsJr/p/book/9781041034407",
   },
   {
     citation:
@@ -101,7 +103,7 @@ export const publications = [
   },
   {
     citation:
-      "C. Ordonez, J. Ordonez, J. Boylan, and J. Clark. “Thermally Informed Motion Planning to Enhance Mission Endurance of Mobile Robots.” 8th Thermal and Fluids Engineering Conference, 2022.",
+      "C. Ordonez, J. Ordonez, J. Boylan, and J. Clark. “Thermally Informed Motion Planning to Enhance Mission Endurance of Mobile Robots.” 8th Thermal and Fluids Engineering Conference (TFEC), 2023.",
   },
 ] as const;
 

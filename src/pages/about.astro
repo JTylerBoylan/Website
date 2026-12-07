@@ -100,6 +100,12 @@ import { education, experience, hobbies, interests, publications, skills } from 
                   <a href={p.url}>DOI</a>
                 </>
               )}
+              {"publisher" in p && (
+                <>
+                  {" · "}
+                  <a href={p.publisher}>Publisher page</a>
+                </>
+              )}
             </li>
           ))
         }

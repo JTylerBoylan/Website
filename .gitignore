@@ -5,3 +5,7 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Private source documents (thesis, reports, papers). Copy a file into public/ to publish it.
+/source-docs/
+*:Zone.Identifier
