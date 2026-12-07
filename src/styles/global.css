@@ -183,6 +183,29 @@ code {
   margin-bottom: 0.4em;
 }
 
+/* Markdown figures: an image on its own line, optionally followed by an
+   italic-only line, which is styled as the caption. */
+.prose p:has(> img:only-child) {
+  margin: 2rem 0 0.5rem;
+}
+
+.prose img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.prose p:has(> img:only-child) + p:has(> em:only-child) {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.prose p:has(> img:only-child) + p:has(> em:only-child) em {
+  font-style: normal;
+}
+
 .section {
   padding-block: clamp(2.5rem, 6vw, 4.5rem);
 }
