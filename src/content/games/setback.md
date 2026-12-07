@@ -6,6 +6,7 @@ hosting: external
 playUrl: https://setback.jtboylan.io
 repoUrl: https://github.com/JTylerBoylan/SetbackProject
 tech: [React, Vite, Tailwind, TypeScript, Fastify, Socket.IO, Postgres, Railway]
+thumbnail: ../../assets/games/setback/table.png
 featured: true
 ---
 
