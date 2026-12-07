@@ -17,7 +17,7 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/projects", label: "Projects" },
-  { href: "/games", label: "Games" },
-  { href: "/about", label: "About" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/games/", label: "Games" },
+  { href: "/about/", label: "About" },
 ] as const;

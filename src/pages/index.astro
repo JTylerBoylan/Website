@@ -19,8 +19,8 @@ const games = (await getGames()).filter((g) => g.data.featured).slice(0, 3);
         an autonomous underwater quadruped. On the side, I make web games.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="/projects">See my work</a>
-        <a class="btn" href="/games">Play my games</a>
+        <a class="btn btn-primary" href="/projects/">See my work</a>
+        <a class="btn" href="/games/">Play my games</a>
         <a class="btn" href={site.resume}>Résumé (PDF)</a>
       </div>
     </div>
@@ -32,7 +32,7 @@ const games = (await getGames()).filter((g) => g.data.featured).slice(0, 3);
         <div class="container">
           <div class="section-head">
             <h2>Selected projects</h2>
-            <a href="/projects">All projects →</a>
+            <a href="/projects/">All projects →</a>
           </div>
           <div class="grid">
             {projects.map((p) => (
@@ -50,7 +50,7 @@ const games = (await getGames()).filter((g) => g.data.featured).slice(0, 3);
         <div class="container">
           <div class="section-head">
             <h2>Games</h2>
-            <a href="/games">All games →</a>
+            <a href="/games/">All games →</a>
           </div>
           <div class="grid">
             {games.map((g) => (

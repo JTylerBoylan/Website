@@ -14,7 +14,7 @@ const { title, summary, period, org, tech, thumbnail } = project.data;
   <Thumb src={thumbnail} alt="" label={title} seed={project.id} />
   <div class="body">
     <p class="meta">{[org, period].filter(Boolean).join(" · ")}</p>
-    <h3><a href={`/projects/${project.id}`}>{title}</a></h3>
+    <h3><a href={`/projects/${project.id}/`}>{title}</a></h3>
     <p class="summary">{summary}</p>
     <ul class="tags">{tech.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
   </div>

@@ -15,7 +15,7 @@ const { title, tagline, status, tech, thumbnail } = game.data;
   <Thumb src={thumbnail} alt="" label={title} seed={game.id} />
   <div class="body">
     <StatusBadge status={status} />
-    <h3><a href={`/games/${game.id}`}>{title}</a></h3>
+    <h3><a href={`/games/${game.id}/`}>{title}</a></h3>
     <p class="tagline">{tagline}</p>
     <ul class="tags">{tech.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
   </div>

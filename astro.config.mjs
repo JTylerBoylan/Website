@@ -5,5 +5,5 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://jtboylan.io",
   integrations: [sitemap()],
-  trailingSlash: "ignore",
+  trailingSlash: "always",
 });
